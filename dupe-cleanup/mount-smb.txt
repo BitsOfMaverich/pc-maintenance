@@ -1,0 +1,2 @@
+sudo mount -r -t cifs //10.0.1.2/c$ /mnt/usurper -o username=marsha,uid=1000,gid=1000,iocharset=utf8
+sudo umount /mnt/usurper

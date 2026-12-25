@@ -1,17 +1,15 @@
-(
-  echo "group,path,file"
-  jq -r '
-    # Collect only valid dup-groups anywhere in the document:
-    [ .. | objects | select(has("fileList") and (.fileList|type=="array")) ] 
-    | to_entries[]
-    | .key as $group
-    | .value.fileList[]
-    | .filePath as $fp
-    | [
-        $group,
-        ($fp | sub("[^/]+$"; "")),   # directory (keeps trailing /)
-        ($fp | sub(".*/"; ""))      # filename
-      ]
+#!/bin/bash
+
+jq -r '
+    ["group", "filePath", "size", "extension"],
+    (
+        .matchSets
+        | to_entries[]
+        | (.key + 1) as $group
+        | .value.fileSize as $size
+        | .value.fileList[]
+        | (.filePath | split("/") | last | match("\\.[^.]*$")? | .string // "") as $ext
+        | [$group, .filePath, $size, $ext]
+    )
     | @csv
-  ' marsha_dupes.json
-)
+' "$1" > "$1.parsed.csv"

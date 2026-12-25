@@ -1,6 +1,8 @@
 archive
 *.csv
 *.xlsx
+*.json
+*.ods
 
 
 restic-backup/*/.restic-pass_*

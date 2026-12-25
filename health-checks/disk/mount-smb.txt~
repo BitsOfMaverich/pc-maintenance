@@ -1,0 +1,2 @@
+sudo mount -t cifs //SERVER_IP_OR_HOSTNAME/SHARE_NAME /mnt/smb_share -o username=REMOTE_USER,uid=$(id -u),gid=$(id -g),iocharset=utf8
+
